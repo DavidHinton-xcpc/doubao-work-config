@@ -72,3 +72,6 @@ df -h . | tail -1; free -m | sed -n 2p          # 前后都查
 - 每步失败先停下报状态，别连发重试。
 - token 卫生：PAT 只进 env / clone URL，不写进 remote 配置文件、提交、日志、回复全文。
 - 一个任务一轮「修改 → 门禁 → 释放」；不顺手保留 worktree / 草稿 / patch / 临时 JSON。
+- **debug/审查任务缺 cargo 时的边界**：可以 clone + 静态走查 + git 历史分析 + CI 日志（check-runs）定位，
+  报告里明确区分「已读代码验证」与「需执行验证」两类；不能靠阅读证伪的结论标注为未验证残余风险，
+  不编造运行结果。
